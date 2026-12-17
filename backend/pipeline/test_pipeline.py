@@ -1,7 +1,9 @@
+import os
 import sys
 from pathlib import Path
 import logging
 import numpy as np
+import pytest
 
 # Add backend to path
 backend_dir = Path(__file__).resolve().parent.parent.parent
@@ -15,15 +17,22 @@ import yaml
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("TestPipeline_GLORYS")
 
+_PIPELINE_CONFIG = Path(__file__).resolve().parent / "pipeline_config.yaml"
+
+
+@pytest.mark.skipif(
+    os.getenv("RUN_LIVE_CMEMS_TESTS") != "1",
+    reason="Requires live CMEMS credentials and network; set RUN_LIVE_CMEMS_TESTS=1 to run",
+)
 def test_glorys_pipeline():
     logger.info("Initializing Downloader...")
-    downloader = DataDownloader("backend/pipeline/pipeline_config.yaml")
+    downloader = DataDownloader(str(_PIPELINE_CONFIG))
     
     logger.info("Downloading 1 day of ACTUAL GLORYS data from CMEMS...")
     downloader.download_cmems("target_glorys")
     
     logger.info("Initializing Processor and Adapter...")
-    with open("backend/pipeline/pipeline_config.yaml", "r") as f:
+    with open(_PIPELINE_CONFIG, "r") as f:
         config = yaml.safe_load(f)
         
     processor = GridProcessor(config)
