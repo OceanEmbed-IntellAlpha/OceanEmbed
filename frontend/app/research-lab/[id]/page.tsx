@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import { GlobalNav } from '@/components/shared/GlobalNav';
 import { DecisionBadge } from '@/components/research-lab/DecisionBadge';
@@ -32,8 +32,9 @@ const fadeUp: Variants = {
   }
 };
 
-export default function ExperimentDetailPage({ params }: { params: { id: string } }) {
-  const experimentId = params.id.toUpperCase();
+export default function ExperimentDetailPage() {
+  const params = useParams<{ id: string }>();
+  const experimentId = (params?.id ?? '').toUpperCase();
   const exp = ALL_EXPERIMENTS.find(e => e.id === experimentId);
 
   if (!exp) notFound();
