@@ -334,9 +334,9 @@ function MarineParticles({ depth, currentTemp }: { depth: number; currentTemp: n
   return (
     <points renderOrder={3}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
-        <bufferAttribute attach="attributes-aSpeed" count={count} array={speeds} itemSize={1} />
-        <bufferAttribute attach="attributes-aPhase" count={count} array={phases} itemSize={1} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-aSpeed" args={[speeds, 1]} />
+        <bufferAttribute attach="attributes-aPhase" args={[phases, 1]} />
       </bufferGeometry>
       <shaderMaterial
         vertexShader={`

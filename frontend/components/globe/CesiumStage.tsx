@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useCallback, useState } from 'react';
+import type React from 'react';
 import { useExplorerStore } from '@/lib/store/useExplorerStore';
 import { BASE_URL } from '@/lib/api/queries';
 
@@ -13,7 +14,7 @@ interface CesiumStageProps {
  * CesiumStage — the full-bleed 3D ocean globe.
  * Initializes Cesium client-only, frames the Indian Ocean.
  */
-export default function CesiumStage({ onViewerReady, onGlobeClick }: CesiumStageProps): JSX.Element {
+export default function CesiumStage({ onViewerReady, onGlobeClick }: CesiumStageProps): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<unknown>(null);
   const { setCursor, cursorLat, cursorLon } = useExplorerStore();

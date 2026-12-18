@@ -400,10 +400,10 @@ function MarineParticles({ currentDepth }: { currentDepth: number }) {
   return (
     <points>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
-        <bufferAttribute attach="attributes-aSpeed" count={count} array={speeds} itemSize={1} />
-        <bufferAttribute attach="attributes-aPhase" count={count} array={phases} itemSize={1} />
-        <bufferAttribute attach="attributes-aType" count={count} array={types} itemSize={1} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-aSpeed" args={[speeds, 1]} />
+        <bufferAttribute attach="attributes-aPhase" args={[phases, 1]} />
+        <bufferAttribute attach="attributes-aType" args={[types, 1]} />
       </bufferGeometry>
       <shaderMaterial
         vertexShader={ParticleShader.vertexShader}
@@ -466,12 +466,13 @@ function DepthScannerRing({ currentDepth, variable }: { currentDepth: number; va
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={4}
-            array={new Float32Array([
-              -14.5, 0, 0, 14.5, 0, 0,
-              0, 0, -14.5, 0, 0, 14.5
-            ])}
-            itemSize={3}
+            args={[
+              new Float32Array([
+                -14.5, 0, 0, 14.5, 0, 0,
+                0, 0, -14.5, 0, 0, 14.5
+              ]),
+              3,
+            ]}
           />
         </bufferGeometry>
         <lineBasicMaterial color="#4CE0D2" transparent opacity={0.3} />
