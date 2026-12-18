@@ -165,19 +165,6 @@ export function ProblemSection() {
 
         </div>
       </div>
-
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes scanRight {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
-        }
-        @keyframes scanDown {
-          0% { transform: translateY(-120px); opacity: 0; }
-          20% { opacity: 1; }
-          80% { opacity: 1; }
-          100% { transform: translateY(450px); opacity: 0; }
-        }
-      `}} />
     </section>
   );
 }

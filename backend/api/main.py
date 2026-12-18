@@ -70,18 +70,23 @@ app = FastAPI(
 # 1. GZip Response Compression (compresses large 2D JSON grid maps)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-# 2. CORS Headers (allows Next.js dev server & local inspection)
+# 2. CORS Headers (configured via CORS_ALLOW_ORIGINS and CORS_ALLOW_ORIGIN_REGEX env vars)
+import os
+
+_default_origins = "http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001"
+_cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOW_ORIGINS", _default_origins).split(",")
+    if origin.strip()
+]
+_cors_origin_regex = os.getenv("CORS_ALLOW_ORIGIN_REGEX") or None
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-        "*",
-    ],
+    allow_origins=_cors_origins,
+    allow_origin_regex=_cors_origin_regex,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
