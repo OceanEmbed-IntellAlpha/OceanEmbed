@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 import { Search, RefreshCw, Waves, MapPin, ArrowLeft, Lightbulb } from 'lucide-react';
 import { useExplorerStore } from '@/lib/store/useExplorerStore';
@@ -78,7 +79,7 @@ export function ExplorerTopBar({ onSearchLocation, onReset }: ExplorerTopBarProp
         <div className="w-px h-5 bg-thermocline/25" />
 
         <div className="flex items-center gap-2">
-          <img src="/logo.svg" alt="OceanEmbed Logo" className="w-5 h-5" />
+          <Image src="/logo.svg" alt="OceanEmbed Logo" width={20} height={20} className="w-5 h-5" />
           <span className="font-display font-semibold text-sm text-foam tracking-wide">
             OCEANEMBED
           </span>

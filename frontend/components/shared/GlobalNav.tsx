@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 export function GlobalNav() {
@@ -28,7 +29,7 @@ export function GlobalNav() {
       >
         {/* Brand */}
         <Link href="/" className="flex items-center group gap-2.5">
-          <img src="/logo.svg" alt="OceanEmbed Logo" className="w-6 h-6 transition-transform group-hover:scale-110" />
+          <Image src="/logo.svg" alt="OceanEmbed Logo" width={24} height={24} className="w-6 h-6 transition-transform group-hover:scale-110" />
           <span className="font-display font-bold tracking-widest text-white group-hover:text-biolume transition-colors leading-none text-base sm:text-lg">
             OCEANEMBED
           </span>
